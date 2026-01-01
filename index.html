@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چرخه آب - آموزش تعاملی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc04;
+            --danger: #ea4335;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --water-blue: #4285f4;
+            --cloud-gray: #f1f3f4;
+            --earth-green: #0d9d58;
+            --sun-yellow: #fbbc04;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed var(--primary);
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin: 20px 0 15px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--accent);
+            margin: 15px 0 10px;
+        }
+        
+        .subtitle {
+            color: var(--dark);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .intro {
+            background-color: #e8f0fe;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-right: 5px solid var(--primary);
+        }
+        
+        .intro p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .stages-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .stage-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stage-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stage-btn.active {
+            background-color: var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .animation-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(to bottom, #87CEEB 30%, #E0F7FA 30%, #E0F7FA 70%, var(--earth-green) 70%);
+            border-radius: 15px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 5px solid var(--water-blue);
+        }
+        
+        .sun {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--sun-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--sun-yellow);
+            animation: sunGlow 3s infinite alternate;
+        }
+        
+        @keyframes sunGlow {
+            0% { box-shadow: 0 0 30px var(--sun-yellow); }
+            100% { box-shadow: 0 0 50px var(--sun-yellow); }
+        }
+        
+        .water {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background-color: var(--water-blue);
+        }
+        
+        .cloud {
+            position: absolute;
+            top: 80px;
+            width: 120px;
+            height: 60px;
+            background-color: var(--cloud-gray);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cloud:before, .cloud:after {
+            content: '';
+            position: absolute;
+            background-color: var(--cloud-gray);
+            border-radius: 50%;
+        }
+        
+        .cloud:before {
+            width: 70px;
+            height: 70px;
+            top: -30px;
+            left: 20px;
+        }
+        
+        .cloud:after {
+            width: 50px;
+            height: 50px;
+            top: -20px;
+            right: 20px;
+        }
+        
+        .rain-drop {
+            position: absolute;
+            width: 3px;
+            height: 15px;
+            background-color: var(--water-blue);
+            border-radius: 0 0 5px 5px;
+            opacity: 0;
+        }
+        
+        .water-drop {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--water-blue);
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        .explanation {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-right: 5px solid var(--secondary);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .explanation p {
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .quiz-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 3px dashed var(--accent);
+        }
+        
+        .question {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--accent);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        @media (min-width: 600px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background-color: #e8f0fe;
+            border-color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .option.correct {
+            background-color: #e6f4ea;
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .option.incorrect {
+            background-color: #fce8e6;
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .quiz-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .reset-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f0fe;
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .stars {
+            margin: 20px 0;
+            font-size: 2.5rem;
+            color: #ffc107;
+        }
+        
+        .score-text {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .restart-btn {
+            background-color: var(--accent);
+            color: white;
+            margin: 0 auto;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            width: 100%;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sound-btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .phase-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 15px 0;
+            height: 40px;
+        }
+        
+        /* موبایل ریسپانسیو */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .animation-container {
+                height: 250px;
+            }
+            
+            .stage-btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        /* تبلت ریسپانسیو */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .animation-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tint"></i> چرخه آب</h1>
+            <p class="subtitle">یک آموزش تعاملی برای دانش‌آموزان پایه سوم</p>
+        </header>
+        
+        <section class="intro">
+            <p>سلام دوستان! امروز می‌خواهیم با هم چرخه آب را یاد بگیریم. آب چگونه از زمین به آسمان می‌رود و دوباره به زمین برمی‌گردد؟</p>
+            <p>برای شروع، روی مراحل چرخه آب کلیک کنید و آن‌ها را به ترتیب مشاهده نمایید.</p>
+        </section>
+        
+        <h2>مراحل چرخه آب</h2>
+        <div class="stages-container">
+            <button class="stage-btn" data-stage="1"><i class="fas fa-sun"></i> تبخیر</button>
+            <button class="stage-btn" data-stage="2"><i class="fas fa-cloud"></i> تشکیل ابر</button>
+            <button class="stage-btn" data-stage="3"><i class="fas fa-cloud-rain"></i> بارش</button>
+            <button class="stage-btn" data-stage="4"><i class="fas fa-water"></i> جمع‌آوری</button>
+        </div>
+        
+        <div class="phase-title" id="phaseTitle">روی دکمه‌های بالا کلیک کنید</div>
+        
+        <div class="animation-container" id="animationContainer">
+            <div class="sun" id="sun"></div>
+            <div class="water" id="water"></div>
+            <div class="cloud" id="cloud"></div>
+        </div>
+        
+        <div class="explanation">
+            <p id="explanationText">با کلیک روی هر یک از مراحل بالا، انیمیشن و توضیح آن مرحله نمایش داده می‌شود.</p>
+        </div>
+        
+        <div class="controls">
+            <button class="sound-btn" id="toggleSound"><i class="fas fa-volume-up"></i> صدای تشویق</button>
+            <button class="reset-btn" id="resetAnimation"><i class="fas fa-redo"></i> شروع مجدد انیمیشن</button>
+        </div>
+        
+        <section class="quiz-section">
+            <h2><i class="fas fa-question-circle"></i> آزمون چرخه آب</h2>
+            <p>پس از یادگیری مراحل چرخه آب، حالا نوبت آزمون است! به ۵ سؤال زیر پاسخ دهید.</p>
+            
+            <div id="quizQuestions">
+                <!-- سوالات از طریق جاوااسکریپت ایجاد می‌شوند -->
+            </div>
+            
+            <div class="quiz-controls">
+                <button class="submit-btn" id="submitQuiz"><i class="fas fa-paper-plane"></i> تحویل آزمون</button>
+                <button class="reset-btn" id="resetQuiz"><i class="fas fa-undo"></i> شروع مجدد آزمون</button>
+            </div>
+            
+            <div class="results" id="quizResults">
+                <h3>نتایج آزمون</h3>
+                <div class="score-text" id="scoreText">امتیاز شما: ۰ از ۵</div>
+                <div class="stars" id="starsContainer">
+                    <!-- ستاره‌ها از طریق جاوااسکریپت ایجاد می‌شوند -->
+                </div>
+                <p id="resultMessage"></p>
+                <button class="restart-btn" id="restartQuiz"><i class="fas fa-sync-alt"></i> آزمون مجدد</button>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>طراحی شده برای دانش‌آموزان پایه سوم | چرخه آب | آموزش تعاملی علوم</p>
+    </footer>
+
+    <script>
+        // تعریف متغیرهای اصلی
+        let currentStage = 0;
+        let soundEnabled = true;
+        let quizAnswers = {};
+        let quizSubmitted = false;
+        
+        // آرایه مراحل چرخه آب
+        const waterCycleStages = [
+            {
+                id: 1,
+                title: "تبخیر",
+                description: "در مرحله تبخیر، گرمای خورشید باعث می‌شود آب دریاها، رودخانه‌ها و برکه‌ها به شکل بخار آب درآید و به سمت آسمان بالا رود.",
+                animation: "evaporation"
+            },
+            {
+                id: 2,
+                title: "تشکیل ابر",
+                description: "بخار آب در ارتفاعات بالا سرد می‌شود و به ذرات ریز آب یا بلورهای یخ تبدیل می‌شود. این ذرات به هم می‌چسبند و ابر تشکیل می‌دهند.",
+                animation: "condensation"
+            },
+            {
+                id: 3,
+                title: "بارش",
+                description: "وقتی ذرات آب درون ابر به اندازه کافی سنگین می‌شوند، به شکل باران، برف یا تگرگ به زمین می‌بارند.",
+                animation: "precipitation"
+            },
+            {
+                id: 4,
+                title: "جمع‌آوری",
+                description: "آب باران و ذوب برف‌ها به رودخانه‌ها، دریاچه‌ها و دریاها می‌ریزد یا در زمین نفوذ می‌کند. سپس چرخه آب دوباره آغاز می‌شود.",
+                animation: "collection"
+            }
+        ];
+        
+        // آرایه سوالات کوییز
+        const quizQuestions = [
+            {
+                id: 1,
+                question: "کدام مرحله از چرخه آب باعث می‌شود آب از زمین به هوا برود؟",
+                options: ["تشکیل ابر", "تبخیر", "بارش", "جمع‌آوری"],
+                correctAnswer: 1
+            },
+            {
+                id: 2,
+                question: "ابرها چگونه تشکیل می‌شوند؟",
+                options: [
+                    "وقتی بخار آب در آسمان سرد می‌شود",
+                    "وقتی آب مستقیماً یخ می‌زند",
+                    "وقتی باران می‌بارد",
+                    "وقتی خورشید آب را گرم می‌کند"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 3,
+                question: "کدام یک از موارد زیر نوعی بارش نیست؟",
+                options: ["باران", "برف", "ابر", "تگرگ"],
+                correctAnswer: 2
+            },
+            {
+                id: 4,
+                question: "آب باران پس از بارش به کجا می‌رود؟",
+                options: [
+                    "فقط به دریاها",
+                    "فقط به رودخانه‌ها",
+                    "به رودخانه‌ها، دریاچه‌ها و دریاها یا در زمین نفوذ می‌کند",
+                    "مستقیماً تبخیر می‌شود"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 5,
+                question: "چه چیزی باعث تبخیر آب می‌شود؟",
+                options: ["سرما", "باد", "گرمای خورشید", "ابر"],
+                correctAnswer: 2
+            }
+        ];
+        
+        // تابع پخش صدای تشویق
+        function playEncouragementSound() {
+            if (!soundEnabled) return;
+            
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // نت C
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // نت E
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // نت G
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("خطا در پخش صدا: ", e);
+            }
+        }
+        
+        // تابع نمایش انیمیشن مرحله انتخاب شده
+        function showStageAnimation(stageId) {
+            const stage = waterCycleStages.find(s => s.id === stageId);
+            if (!stage) return;
+            
+            // بروزرسانی عنوان مرحله
+            document.getElementById('phaseTitle').textContent = `مرحله ${stageId}: ${stage.title}`;
+            
+            // بروزرسانی توضیحات
+            document.getElementById('explanationText').textContent = stage.description;
+            
+            // ریست انیمیشن
+            resetAnimation();
+            
+            // فعال کردن دکمه مرحله جاری
+            document.querySelectorAll('.stage-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (parseInt(btn.dataset.stage) === stageId) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // اجرای انیمیشن بر اساس مرحله انتخاب شده
+            switch(stage.animation) {
+                case 'evaporation':
+                    animateEvaporation();
+                    break;
+                case 'condensation':
+                    animateCondensation();
+                    break;
+                case 'precipitation':
+                    animatePrecipitation();
+                    break;
+                case 'collection':
+                    animateCollection();
+                    break;
+            }
+            
+            currentStage = stageId;
+        }
+        
+        // انیمیشن تبخیر
+        function animateEvaporation() {
+            const container = document.getElementById('animationContainer');
+            const sun = document.getElementById('sun');
+            
+            // تقویت درخشش خورشید
+            sun.style.animation = 'sunGlow 1s infinite alternate';
+            
+            // ایجاد حباب‌های تبخیر
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'water-drop';
+                    
+                    // موقعیت تصادفی در سطح آب
+                    const leftPos = 20 + Math.random() * 80;
+                    bubble.style.left = `${leftPos}%`;
+                    bubble.style.bottom = '30%';
+                    
+                    container.appendChild(bubble);
+                    
+                    // انیمیشن بالا رفتن حباب
+                    setTimeout(() => {
+                        bubble.style.opacity = '1';
+                        bubble.style.transition = 'all 3s ease-in-out';
+                        bubble.style.bottom = '80%';
+                        bubble.style.transform = 'scale(1.5)';
+                        
+                        // ناپدید شدن حباب
+                        setTimeout(() => {
+                            bubble.style.opacity = '0';
+                            setTimeout(() => {
+                                if (bubble.parentNode) {
+                                    bubble.parentNode.removeChild(bubble);
+                                }
+                            }, 1000);
+                        }, 2500);
+                    }, 100);
+                }, i * 200);
+            }
+        }
+        
+        // انیمیشن تشکیل ابر
+        function animateCondensation() {
+            const cloud = document.getElementById('cloud');
+            
+            // نمایش ابر
+            setTimeout(() => {
+                cloud.style.opacity = '1';
+                cloud.style.left = '50%';
+                cloud.style.transform = 'translateX(-50%)';
+                cloud.style.transition = 'opacity 2s ease, left 3s ease';
+            }, 500);
+            
+            // بزرگ شدن تدریجی ابر
+            setTimeout(() => {
+                cloud.style.width = '150px';
+                cloud.style.height = '80px';
+            }, 2000);
+        }
+        
+        // انیمیشن بارش
+        function animatePrecipitation() {
+            const container = document.getElementById('animationContainer');
+            const cloud = document.getElementById('cloud');
+            
+            // اطمینان از نمایش ابر
+            cloud.style.opacity = '1';
+            cloud.style.left = '50%';
+            cloud.style.transform = 'translateX(-50%)';
+            cloud.style.width = '150px';
+            cloud.style.height = '80px';
+            
+            // ایجاد قطره‌های باران
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const raindrop = document.createElement('div');
+                    raindrop.className = 'rain-drop';
+                    
+                    // موقعیت تصادفی زیر ابر
+                    const leftPos = 45 + Math.random() * 10;
+                    raindrop.style.left = `${leftPos}%`;
+                    raindrop.style.top = '150px';
+                    
+                    container.appendChild(raindrop);
+                    
+                    // انیمیشن افتادن قطره
+                    setTimeout(() => {
+                        raindrop.style.opacity = '1';
+                        raindrop.style.transition = 'all 1.5s linear';
+                        raindrop.style.top = '70%';
+                        
+                        // ناپدید شدن قطره
+                        setTimeout(() => {
+                            raindrop.style.opacity = '0';
+                            setTimeout(() => {
+                                if (raindrop.parentNode) {
+                                    raindrop.parentNode.removeChild(raindrop);
+                                }
+                            }, 500);
+                        }, 1400);
+                    }, 100);
+                }, i * 100);
+            }
+        }
+        
+        // انیمیشن جمع‌آوری
+        function animateCollection() {
+            const water = document.getElementById('water');
+            
+            // انیمیشن افزایش سطح آب
+            setTimeout(() => {
+                water.style.height = '35%';
+                water.style.transition = 'height 4s ease';
+                
+                // ایجاد موج‌های کوچک روی آب
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        water.style.boxShadow = 'inset 0 5px 15px rgba(0, 0, 0, 0.2)';
+                        setTimeout(() => {
+                            water.style.boxShadow = 'inset 0 0 5px rgba(0, 0, 0, 0.1)';
+                        }, 300);
+                    }, i * 800);
+                }
+            }, 1000);
+        }
+        
+        // تابع ریست انیمیشن
+        function resetAnimation() {
+            const container = document.getElementById('animationContainer');
+            const sun = document.getElementById('sun');
+            const cloud = document.getElementById('cloud');
+            const water = document.getElementById('water');
+            
+            // حذف تمام عناصر انیمیشن اضافی
+            const extraElements = container.querySelectorAll('.water-drop, .rain-drop');
+            extraElements.forEach(el => {
+                if (el.parentNode) {
+                    el.parentNode.removeChild(el);
+                }
+            });
+            
+            // بازنشانی عناصر اصلی
+            sun.style.animation = 'sunGlow 3s infinite alternate';
+            cloud.style.opacity = '0';
+            cloud.style.left = '50%';
+            cloud.style.transform = 'translateX(-50%)';
+            cloud.style.width = '120px';
+            cloud.style.height = '60px';
+            water.style.height = '30%';
+            water.style.transition = 'none';
+            water.style.boxShadow = 'none';
+        }
+        
+        // تابع ایجاد سوالات کوییز
+        function renderQuizQuestions() {
+            const quizContainer = document.getElementById('quizQuestions');
+            quizContainer.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.innerHTML = `
+                    <h3>سوال ${index + 1}: ${q.question}</h3>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" data-question="${q.id}" data-answer="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                quizContainer.appendChild(questionElement);
+            });
+            
+            // اضافه کردن رویداد کلیک به گزینه‌ها
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    
+                    const questionId = parseInt(this.dataset.question);
+                    const answerId = parseInt(this.dataset.answer);
+                    
+                    // حذف انتخاب قبلی برای این سوال
+                    const allOptionsForQuestion = document.querySelectorAll(`.option[data-question="${questionId}"]`);
+                    allOptionsForQuestion.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // انتخاب گزینه جدید
+                    this.classList.add('selected');
+                    
+                    // ذخیره پاسخ
+                    quizAnswers[questionId] = answerId;
+                });
+            });
+        }
+        
+        // تابع ارسال کوییز و محاسبه امتیاز
+        function submitQuiz() {
+            if (quizSubmitted) return;
+            
+            let score = 0;
+            
+            // بررسی پاسخ‌ها
+            quizQuestions.forEach(q => {
+                const userAnswer = quizAnswers[q.id];
+                const correctAnswer = q.correctAnswer;
+                
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    
+                    // علامت گذاری پاسخ صحیح
+                    const correctOption = document.querySelector(`.option[data-question="${q.id}"][data-answer="${correctAnswer}"]`);
+                    if (correctOption) {
+                        correctOption.classList.add('correct');
+                    }
+                } else if (userAnswer !== undefined) {
+                    // علامت گذاری پاسخ نادرست کاربر
+                    const userOption = document.querySelector(`.option[data-question="${q.id}"][data-answer="${userAnswer}"]`);
+                    if (userOption) {
+                        userOption.classList.add('incorrect');
+                    }
+                    
+                    // نمایش پاسخ صحیح
+                    const correctOption = document.querySelector(`.option[data-question="${q.id}"][data-answer="${correctAnswer}"]`);
+                    if (correctOption) {
+                        correctOption.classList.add('correct');
+                    }
+                } else {
+                    // اگر کاربر پاسخی نداده باشد، پاسخ صحیح را نمایش بده
+                    const correctOption = document.querySelector(`.option[data-question="${q.id}"][data-answer="${correctAnswer}"]`);
+                    if (correctOption) {
+                        correctOption.classList.add('correct');
+                    }
+                }
+            });
+            
+            // نمایش نتایج
+            const resultsContainer = document.getElementById('quizResults');
+            const scoreText = document.getElementById('scoreText');
+            const starsContainer = document.getElementById('starsContainer');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            scoreText.textContent = `امتیاز شما: ${score} از ${quizQuestions.length}`;
+            
+            // ایجاد ستاره‌ها بر اساس امتیاز
+            starsContainer.innerHTML = '';
+            const starCount = Math.max(1, Math.round((score / quizQuestions.length) * 5));
+            
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('span');
+                if (i < starCount) {
+                    star.innerHTML = '<i class="fas fa-star"></i>';
+                } else {
+                    star.innerHTML = '<i class="far fa-star"></i>';
+                }
+                starsContainer.appendChild(star);
+            }
+            
+            // پیام نتیجه
+            if (score === quizQuestions.length) {
+                resultMessage.textContent = "آفرین! شما چرخه آب را به طور کامل یاد گرفته‌اید!";
+                playEncouragementSound();
+            } else if (score >= quizQuestions.length * 0.7) {
+                resultMessage.textContent = "خوب است! شما بیشتر مراحل چرخه آب را یاد گرفته‌اید.";
+                playEncouragementSound();
+            } else if (score >= quizQuestions.length * 0.5) {
+                resultMessage.textContent = "قابل قبول است. بهتر است دوباره مراحل چرخه آب را مرور کنید.";
+            } else {
+                resultMessage.textContent = "نیاز به یادگیری بیشتر دارید. لطفاً دوباره درس را مطالعه کنید.";
+            }
+            
+            resultsContainer.style.display = 'block';
+            quizSubmitted = true;
+            
+            // اسکرول به نتایج
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // تابع ریست کوییز
+        function resetQuiz() {
+            quizAnswers = {};
+            quizSubmitted = false;
+            
+            // مخفی کردن نتایج
+            document.getElementById('quizResults').style.display = 'none';
+            
+            // رندر مجدد سوالات
+            renderQuizQuestions();
+        }
+        
+        // تابع تنظیم رویدادها
+        function setupEventListeners() {
+            // رویدادهای دکمه‌های مراحل
+            document.querySelectorAll('.stage-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const stageId = parseInt(this.dataset.stage);
+                    showStageAnimation(stageId);
+                });
+            });
+            
+            // رویداد دکمه روشن/خاموش کردن صدا
+            document.getElementById('toggleSound').addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) {
+                    this.innerHTML = '<i class="fas fa-volume-up"></i> صدای تشویق';
+                    playEncouragementSound();
+                } else {
+                    this.innerHTML = '<i class="fas fa-volume-mute"></i> صدای تشویق';
+                }
+            });
+            
+            // رویداد دکمه ریست انیمیشن
+            document.getElementById('resetAnimation').addEventListener('click', function() {
+                resetAnimation();
+                document.getElementById('phaseTitle').textContent = 'روی دکمه‌های بالا کلیک کنید';
+                document.getElementById('explanationText').textContent = 'با کلیک روی هر یک از مراحل بالا، انیمیشن و توضیح آن مرحله نمایش داده می‌شود.';
+                document.querySelectorAll('.stage-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                currentStage = 0;
+            });
+            
+            // رویدادهای کوییز
+            document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+            document.getElementById('resetQuiz').addEventListener('click', resetQuiz);
+            document.getElementById('restartQuiz').addEventListener('click', resetQuiz);
+            
+            // نمایش خودکار مرحله اول
+            setTimeout(() => {
+                showStageAnimation(1);
+            }, 1000);
+        }
+        
+        // مقداردهی اولیه صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuizQuestions();
+            setupEventListeners();
+            
+            // پخش صدای تشویق در ابتدا
+            setTimeout(() => {
+                playEncouragementSound();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
